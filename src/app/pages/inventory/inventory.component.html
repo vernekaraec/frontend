@@ -1,0 +1,58 @@
+<div class="mx-3 mt-3">
+    <h2>Inventory</h2>
+</div>
+
+<form>
+    <div class="row mx-5">
+        <div class="col">
+            <label for="ProductName">Product ID</label>
+            <input type="text" class="form-control" placeholder="Product ID" [(ngModel)]="inventoryData.id" name="id" disabled>
+        </div>
+        <div class="col">
+            <label for="ProductName">Product Name</label>
+            <input type="text" class="form-control" placeholder="Product Name" [(ngModel)]="inventoryData.name" name="productName">
+        </div>
+        <div class="col">
+            <label for="StockAvailable">Stock Available</label>
+            <input type="text" class="form-control" placeholder="Stock Available" [(ngModel)]="inventoryData.stockAvailable" name="stockAvailable">
+        </div>
+        <div class="col">
+            <label for="ReorderStock">Reorder Stock</label>
+            <input type="text" class="form-control" placeholder="Reorder Stock" [(ngModel)]="inventoryData.reorder" name="reorder">
+        </div>
+    </div>
+</form>
+<div class="row mx-5 mt-3">
+    <div class="col-3">
+        <button type="button" (click)="onSubmit()" class="btn btn-primary">Submit</button>
+    </div>
+    <div class="col-3">
+        <button type="button" (click)="resetFormData()" class="btn btn-primary">Clear</button>
+    </div>
+</div>
+
+<div class="mt-5 mx-3">
+    <h3>Inventory Details</h3>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Product ID</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Stock Available</th>
+            <th scope="col">Reorder Stock</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of inventoryDto">
+            <th scope="row">{{item.id}}</th>
+            <td>{{item.name}}</td>
+            <td>{{item.stockAvailable}}</td>
+            <td>{{item.reorder}}</td>
+            <td>
+                <button type="button" class="btn btn-sm btn-warning mx-3" (click)="onEdit(item)">Edit</button>
+                <button type="button" class="btn btn-sm btn-danger" (click)="onDelete(item.id)">Delete</button>
+            </td>
+        </tr>
+    </tbody>

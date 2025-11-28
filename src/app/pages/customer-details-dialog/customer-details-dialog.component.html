@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="row mx-5 py-3">
+        <div class="col">
+            <h2 *ngIf="!isDataUpdateMode">Add Customer</h2>
+            <h2 *ngIf="isDataUpdateMode">Update Customer</h2>
+            <form (ngSubmit)="onSubmit()">
+                <div class="mb-3">
+                    <label for="customerName" class="form-label">Customer Name</label>
+                    <input type="text" class="form-control" id="customerName" [(ngModel)]="customerData.name" name="name" placeholder="Enter customer name">
+                </div>
+                <div class="mb-3">
+                    <label for="customerEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="customerEmail"  [(ngModel)]="customerData.email" name="email" placeholder="Enter email">
+                </div>
+                <div class="mb-3">
+                    <label for="customerPhone" class="form-label">Phone</label>
+                    <input type="text" class="form-control" id="customerPhone"  [(ngModel)]="customerData.phoneNumber" name="phone" placeholder="Enter phone number">
+                </div>
+                <div class="mb-3">
+                    <label for="customerPincode" class="form-label ">PIN Code</label>
+                    <input type="text" class="form-control" id="customerPincode"  [(ngModel)]="customerData.pinCode" name="pincode" placeholder="Enter PIN code">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>  
+    </div>
+</div>

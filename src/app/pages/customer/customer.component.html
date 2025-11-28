@@ -1,0 +1,35 @@
+<div class="mx-3 mt-3">
+    <h2>Customer Management</h2>
+    <div class="container">
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button class="btn btn-primary" type="button" (click)="openModal()">Add new customer</button>
+        </div>
+    </div>
+    <h3>Customer Details</h3>
+    <div class="row">
+            <table class="table table-striped mx-auto">
+                <thead>
+                    <tr>
+                        <th scope="col">Customer ID</th>
+                        <th scope="col">Customer Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">PIN Code</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let customer of customersDto">
+                        <th scope="row">{{customer.id}}</th>
+                        <td>{{customer.name}}</td>
+                        <td>{{customer.email}}</td>
+                        <td>{{customer.phoneNumber}}</td>
+                        <td>{{customer.pinCode}}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-warning mx-3" (click)="editCustomer(customer)">Edit</button>
+                            <button type="button" class="btn btn-sm btn-danger" (click)="deleteCustomer(customer)">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
